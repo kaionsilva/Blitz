@@ -1,0 +1,56 @@
+/* ============================================
+   BLITZ — estoque.css
+   ============================================ */
+
+.estoque-table th:nth-child(3),
+.estoque-table td:nth-child(3),
+.estoque-table th:nth-child(4),
+.estoque-table td:nth-child(4) { text-align: center; }
+
+.badge-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.badge-normal  { background: rgba(74,158,107,0.15);  color: #4a9e6b; }
+.badge-baixo   { background: rgba(210,140,60,0.15);  color: #d28c3c; }
+.badge-zerado  { background: rgba(224,82,82,0.12);   color: #e05252; }
+
+.filtro-grupo select {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-family: var(--font-ui);
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.filtro-grupo select:focus { border-color: var(--primary); }
+.filtro-grupo select option { background: var(--bg-panel); }
+
+.prod-mini-foto {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.prod-mini-nome { vertical-align: middle; font-weight: 600; }
+
+.acoes-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

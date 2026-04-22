@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blitz — Funcionários</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link rel="stylesheet" href="css/usuarios.css"/>
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="brand-dot"></span>
+      <span class="brand-name">Blitz</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <img src="icons/dashboard.png" width="18" height="18" alt="Dashboard"/>
+        <span>Dashboard</span>
+      </a>
+      <a href="produtos.html" class="nav-item">
+        <img src="icons/produtos.png" width="18" height="18" alt="Produtos"/>
+        <span>Produtos</span>
+      </a>
+      <a href="vendas.html" class="nav-item">
+        <img src="icons/vendas.png" width="18" height="18" alt="Vendas"/>
+        <span>Vendas</span>
+      </a>
+      <a href="estoque.html" class="nav-item">
+        <img src="icons/estoque.png" width="18" height="18" alt="Estoque"/>
+        <span>Estoque</span>
+      </a>
+      <a href="usuarios.html" class="nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Funcionários</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="nav-item nav-logout" onclick="logout()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Sair</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Funcionários</h1>
+        <span class="page-sub">Gerencie os acessos da equipe</span>
+      </div>
+      <div class="topbar-right">
+        <span class="relogio" id="relogio">00:00:00</span>
+        <button class="btn-tema" onclick="alternarTema()">
+          <img id="icone-tema" src="icons/sol.png" width="20" height="20" alt="Tema"/>
+        </button>
+        <span class="admin-badge">Admin</span>
+        <span class="admin-name" id="adminNome">—</span>
+      </div>
+    </header>
+
+    <!-- Barra de ações -->
+    <section class="acoes-bar" style="margin-bottom:28px;">
+      <div class="busca-wrapper">
+        <svg class="busca-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="buscaFunc" placeholder="Buscar funcionário..." oninput="filtrarFuncionarios()"/>
+      </div>
+      <button class="btn-novo" onclick="abrirModalNovo()">
+        + Adicionar Funcionário
+      </button>
+    </section>
+
+    <!-- Tabela de funcionários -->
+    <div class="section-block">
+      <table class="vendas-table func-table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Usuário</th>
+            <th>Cadastrado em</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaFuncs">
+          <tr><td colspan="5" class="empty-text">Nenhum funcionário cadastrado ainda.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- MODAL ADICIONAR / EDITAR FUNCIONÁRIO -->
+  <div class="modal-overlay" id="modalOverlay" onclick="fecharModalFora(event)">
+    <div class="modal modal-sm" id="modal">
+      <div class="modal-header">
+        <h2 class="modal-titulo" id="modalTitulo">Adicionar Funcionário</h2>
+        <button class="modal-fechar" onclick="fecharModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="flex-direction:column; gap:16px; padding:24px;">
+        <input type="hidden" id="funcId"/>
+
+        <div class="campo">
+          <label>Nome completo *</label>
+          <input type="text" id="funcNome" placeholder="Ex: João Silva"/>
+        </div>
+        <div class="campo">
+          <label>Usuário (login) *</label>
+          <input type="text" id="funcUsuario" placeholder="Ex: joao.silva" autocomplete="off"/>
+        </div>
+        <div class="campo">
+          <label id="senhaLabel">Senha *</label>
+          <div style="position:relative;">
+            <input type="password" id="funcSenha" placeholder="Mínimo 4 caracteres" autocomplete="new-password"/>
+            <button type="button" onclick="toggleSenhaModal()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;">
+              <svg id="eyeModal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <span class="campo-dica" id="senhaDica"></span>
+        </div>
+
+        <div id="modalErro" class="modal-erro" style="display:none;"></div>
+
+        <div class="modal-acoes">
+          <button class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+          <button class="btn-salvar" onclick="salvarFuncionario()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAR DESATIVAR -->
+  <div class="modal-overlay" id="modalDesativarOverlay" onclick="fecharDesativarFora(event)">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-titulo">Desativar funcionário</h2>
+        <button class="modal-fechar" onclick="fecharDesativar()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="flex-direction:column;gap:20px;padding:24px;">
+        <p class="excluir-aviso">Deseja desativar o acesso de <strong id="desativarNome"></strong>? O funcionário não conseguirá mais entrar no sistema.</p>
+        <div class="modal-acoes">
+          <button class="btn-cancelar" onclick="fecharDesativar()">Cancelar</button>
+          <button class="btn-excluir-conf" onclick="confirmarDesativar()">Desativar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/usuarios.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blitz — Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="login-wrapper">
+
+    <!-- LADO ESQUERDO — formulário -->
+    <div class="left-panel">
+
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Blitz</span>
+      </div>
+
+      <div class="form-area">
+        <h1 class="title">Entrar</h1>
+        <p class="subtitle">Distribuidora Blitz — Acesso Restrito</p>
+
+        <div id="error-msg" class="error-msg" style="display:none;">
+          Usuário ou senha incorretos.
+        </div>
+
+        <div class="field-group">
+          <label for="username">Usuário</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+            <input type="text" id="username" placeholder="Digite seu usuário" autocomplete="off"/>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Senha</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" id="password" placeholder="••••••••" />
+            <button class="toggle-pass" onclick="togglePassword()" type="button" title="Mostrar senha">
+              <svg id="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn-login" onclick="handleLogin()">ACESSAR</button>
+
+        <div class="footer-info">
+          <p>Acesso exclusivo para colaboradores Blitz</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LADO DIREITO — imagem de fundo -->
+    <div class="right-panel">
+      <div class="overlay-text">
+        <h2>Gestão inteligente<br/>para sua distribuidora.</h2>
+        <p>Controle de estoque, vendas e equipe<br/>em um só lugar.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

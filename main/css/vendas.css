@@ -1,0 +1,410 @@
+/* ============================================
+   BLITZ — vendas.css
+   ============================================ */
+
+/* ── Cards resumo ── */
+.resumo-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 600px;
+  margin-bottom: 24px;
+}
+
+/* ── Botão nova venda ── */
+.btn-nova-venda {
+  padding: 14px 36px;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background var(--transition), transform 0.12s, box-shadow var(--transition);
+}
+
+.btn-nova-venda:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(119,136,153,0.3);
+}
+
+/* ── Layout nova venda ── */
+.nova-venda-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  height: calc(100vh - 160px);
+}
+
+.col-produtos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.busca-venda-wrapper {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-barcode {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.btn-barcode:hover, .btn-barcode.ativo {
+  border-color: var(--primary);
+  color: var(--primary-light);
+  background: rgba(119,136,153,0.1);
+}
+
+/* ── Inner layout com sidebar de cats ── */
+.venda-layout-inner {
+  display: flex;
+  gap: 14px;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Sidebar de categorias ── */
+.cats-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 120px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.cat-side-btn {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-side-btn:hover {
+  border-color: var(--primary);
+  color: var(--text-main);
+}
+
+.cat-side-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+}
+
+/* ── Grade de produtos na venda ── */
+.produtos-venda-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  overflow-y: auto;
+  align-content: start;
+  flex: 1;
+  padding-right: 4px;
+}
+
+.prod-venda-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--transition), transform 0.12s;
+  display: flex;
+  flex-direction: column;
+}
+
+.prod-venda-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.prod-venda-card.sem-estoque {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.prod-venda-foto {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.prod-venda-placeholder {
+  width: 100%;
+  height: 100px;
+  background: var(--bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prod-venda-placeholder img { width: 32px; opacity: 0.2; }
+
+.prod-venda-info {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prod-venda-nome {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.prod-venda-preco {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4a9e6b;
+}
+
+.prod-venda-qtd {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* ── Carrinho ── */
+.col-carrinho {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.carrinho-titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.carrinho-itens {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.carrinho-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-input);
+  border-radius: 8px;
+  padding: 8px 10px;
+  animation: fadeUp 0.2s both;
+}
+
+.ci-nome {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.ci-qtd-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ci-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.ci-btn:hover { background: rgba(119,136,153,0.15); border-color: var(--primary); }
+
+.ci-qtd {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+  min-width: 20px;
+  text-align: center;
+}
+
+.ci-preco {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4a9e6b;
+  white-space: nowrap;
+}
+
+.ci-remover {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0 2px;
+  transition: color var(--transition);
+}
+
+.ci-remover:hover { color: #e05252; }
+
+/* ── Total ── */
+.carrinho-total-area {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.carrinho-total-linha {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.total-destaque {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* ── Pagamento ── */
+.campo-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pagamento-btns {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.pag-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+}
+
+.pag-btn:hover { border-color: var(--primary); color: var(--text-main); }
+.pag-btn.active {
+  background: rgba(119,136,153,0.2);
+  border-color: var(--primary);
+  color: var(--primary-light);
+}
+
+/* ── Erro ── */
+.venda-erro {
+  background: rgba(224,82,82,0.1);
+  border: 1px solid rgba(224,82,82,0.3);
+  color: #e05252;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+/* ── Ações carrinho ── */
+.carrinho-acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-cancelar-venda {
+  flex: 1;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-cancelar-venda:hover {
+  border-color: #e05252;
+  color: #e05252;
+}
+
+.btn-finalizar {
+  flex: 2;
+  padding: 10px;
+  background: #4a9e6b;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.1s;
+}
+
+.btn-finalizar:hover {
+  background: #3a8558;
+  transform: translateY(-1px);
+}
+
+/* Scrollbars */
+.cats-sidebar::-webkit-scrollbar,
+.produtos-venda-grid::-webkit-scrollbar,
+.carrinho-itens::-webkit-scrollbar { width: 4px; }
+.cats-sidebar::-webkit-scrollbar-thumb,
+.produtos-venda-grid::-webkit-scrollbar-thumb,
+.carrinho-itens::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.cats-sidebar::-webkit-scrollbar-track,
+.produtos-venda-grid::-webkit-scrollbar-track,
+.carrinho-itens::-webkit-scrollbar-track { background: transparent; }
