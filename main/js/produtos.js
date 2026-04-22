@@ -5,38 +5,12 @@
 // ── Sessão ──────────────────────────────────
 const sessao = JSON.parse(localStorage.getItem('blitz_usuario') || '{}');
 if (!sessao.usuario) window.location.href = 'login.html';
-document.getElementById('adminNome').textContent = sessao.nome || sessao.usuario || '—';
 
-// ── Relógio ───────────────────────────────────
-function atualizarRelogio() {
-  const a = new Date();
-  const h = String(a.getHours()).padStart(2,'0');
-  const m = String(a.getMinutes()).padStart(2,'0');
-  const s = String(a.getSeconds()).padStart(2,'0');
-  document.getElementById('relogio').textContent = `${h}:${m}:${s}`;
-}
-atualizarRelogio();
-setInterval(atualizarRelogio, 1000);
+// Relógio gerenciado pelo topbar.js
 
-// ── Tema ──────────────────────────────────────
-const html = document.documentElement;
-aplicarTema(localStorage.getItem('blitz_tema') || 'escuro');
+// Tema gerenciado pelo topbar.js
 
-function aplicarTema(tema) {
-  html.setAttribute('data-tema', tema);
-  localStorage.setItem('blitz_tema', tema);
-  const icone = document.getElementById('icone-tema');
-  icone.src = tema === 'escuro' ? 'icons/sol.png' : 'icons/lua.png';
-}
 
-function alternarTema() {
-  aplicarTema(html.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro');
-}
-
-function logout() {
-  localStorage.removeItem('blitz_usuario');
-  window.location.href = 'login.html';
-}
 
 // ── Estado local ─────────────────────────────
 let todosProdutos  = [];

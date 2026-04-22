@@ -21,51 +21,13 @@ if (fotoSalva) {
   document.getElementById('perfilFotoDrop').src = fotoSalva;
 }
 
-// ── Relógio ───────────────────────────────────
-function atualizarRelogio() {
-  const a = new Date();
-  document.getElementById('relogio').textContent =
-    [a.getHours(), a.getMinutes(), a.getSeconds()]
-      .map(n => String(n).padStart(2,'0')).join(':');
-}
-atualizarRelogio();
-setInterval(atualizarRelogio, 1000);
 
-// ── Tempo de sessão ───────────────────────────
-function atualizarTempoUso() {
-  const diff = Math.floor((Date.now() - loginEm) / 1000);
-  const h = Math.floor(diff / 3600);
-  const m = Math.floor((diff % 3600) / 60);
-  const s = diff % 60;
-  let str = '';
-  if (h > 0) str += `${h}h `;
-  if (m > 0 || h > 0) str += `${m}min `;
-  str += `${s}s`;
-  const el = document.getElementById('tempoUso');
-  if (el) el.textContent = str;
-}
-atualizarTempoUso();
-setInterval(atualizarTempoUso, 1000);
 
-// ── Tema ─────────────────────────────────────
-const html = document.documentElement;
-aplicarTema(localStorage.getItem('blitz_tema') || 'escuro');
 
-function aplicarTema(tema) {
-  html.setAttribute('data-tema', tema);
-  localStorage.setItem('blitz_tema', tema);
-  document.getElementById('icone-tema').src =
-    tema === 'escuro' ? 'icons/sol.png' : 'icons/lua.png';
-}
-function alternarTema() {
-  aplicarTema(html.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro');
-}
 
-// ── Logout ────────────────────────────────────
-function logout() {
-  localStorage.removeItem('blitz_usuario');
-  window.location.href = 'login.html';
-}
+
+
+
 
 // ── Perfil toggle ─────────────────────────────
 function togglePerfil() {

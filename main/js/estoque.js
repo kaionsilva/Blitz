@@ -4,8 +4,6 @@
 
 const sessao = JSON.parse(localStorage.getItem('blitz_usuario') || '{}');
 if (!sessao.usuario) window.location.href = 'login.html';
-document.getElementById('adminNome').textContent = sessao.nome || sessao.usuario || '—';
-document.getElementById('tipoBadge').textContent = sessao.tipo === 'admin' ? 'Admin' : 'Funcionário';
 
 function atualizarRelogio() {
   const a = new Date();
@@ -16,13 +14,9 @@ atualizarRelogio(); setInterval(atualizarRelogio, 1000);
 
 const html = document.documentElement;
 aplicarTema(localStorage.getItem('blitz_tema') || 'escuro');
-function aplicarTema(tema) {
-  html.setAttribute('data-tema', tema);
-  localStorage.setItem('blitz_tema', tema);
-  document.getElementById('icone-tema').src = tema === 'escuro' ? 'icons/sol.png' : 'icons/lua.png';
-}
+
 function alternarTema() { aplicarTema(html.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro'); }
-function logout() { localStorage.removeItem('blitz_usuario'); window.location.href = 'login.html'; }
+
 
 let todosProdutos = [];
 

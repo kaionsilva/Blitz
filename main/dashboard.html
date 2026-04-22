@@ -100,16 +100,16 @@
                     <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                   </svg>
                 </label>
-                <input type="file" id="inputFotoPerfil" accept="image/*" onchange="alterarFotoPerfil(this)"/>
+                <input type="file" id="inputFotoPerfil" accept="image/*" onchange="alterarFotoPerfil(this)" style="display:none;"/>
               </div>
               <div class="perfil-drop-info">
                 <span class="perfil-drop-nome" id="perfilDropNome">—</span>
                 <span class="perfil-drop-tipo" id="perfilDropTipo">—</span>
                 <div class="perfil-drop-tempo">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
                     <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                   </svg>
-                  <span id="tempoUso">—</span>
+                  <span id="tempoUso" style="color:#ffffff;">—</span>
                 </div>
               </div>
             </div>
@@ -262,6 +262,7 @@
 
   </main>
 
+  <script src="js/topbar.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
 </html>
